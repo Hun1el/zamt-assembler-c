@@ -1,0 +1,170 @@
+package main
+
+import (
+	"fmt"
+	"os"
+	"strconv"
+)
+
+func main() {
+	if len(os.Args) != 3 {
+		fmt.Println("Использование: ./task1 <A> <B>")
+		return
+	}
+
+	A, err1 := strconv.Atoi(os.Args[1])
+	B, err2 := strconv.Atoi(os.Args[2])
+	if err1 != nil || err2 != nil {
+		fmt.Println("Ошибка: A и B должны быть целыми числами.")
+		return
+	}
+
+	if A <= 0 || B <= 0 {
+		fmt.Println("Ошибка: числа должны быть положительными.")
+		return
+	}
+
+	if A >= B {
+		fmt.Println("Ошибка: A должно быть меньше B.")
+		return
+	}
+
+	product := 1
+	foundEven := false
+
+	for i := A + 1; i < B; i++ {
+		if i%2 == 0 {
+			product *= i
+			foundEven = true
+		}
+	}
+
+	if !foundEven {
+		fmt.Println("Между A и B нет чётных чисел.")
+	} else {
+		fmt.Printf("Произведение всех чётных чисел между %d и %d = %d\n", A, B, product)
+	}
+}
+
+
+
+
+package main
+
+import (
+	"fmt"
+	"os"
+	"strconv"
+)
+
+func main() {
+	if len(os.Args) != 3 {
+		fmt.Println("Использование: ./task2 <x> <y>")
+		return
+	}
+
+	x, err1 := strconv.ParseFloat(os.Args[1], 64)
+	y, err2 := strconv.ParseFloat(os.Args[2], 64)
+	if err1 != nil || err2 != nil {
+		fmt.Println("Ошибка: x и y должны быть числами.")
+		return
+	}
+
+	if x == 0 || y == 0 {
+		fmt.Println("Ошибка: координаты не должны быть равны нулю.")
+		return
+	}
+
+	isInSecond := (x < 0 && y > 0)
+	fmt.Printf("Точка (%.2f, %.2f) лежит во второй координатной четверти: %t\n", x, y, isInSecond)
+}
+
+
+
+
+
+package main
+
+import (
+	"fmt"
+	"os"
+	"strconv"
+)
+
+func main() {
+	if len(os.Args) != 2 {
+		fmt.Println("Использование: ./task3 <число>")
+		return
+	}
+
+	numStr := os.Args[1]
+	if len(numStr) != 5 || numStr[0] == '-' {
+		fmt.Println("Ошибка: нужно положительное пятизначное число.")
+		return
+	}
+
+	_, err := strconv.Atoi(numStr)
+	if err != nil {
+		fmt.Println("Ошибка: введено не число.")
+		return
+	}
+
+	seen := make(map[rune]bool)
+	allDifferent := true
+
+	for _, ch := range numStr {
+		if seen[ch] {
+			allDifferent = false
+			break
+		}
+		seen[ch] = true
+	}
+
+	fmt.Printf("Все цифры числа %s различны: %t\n", numStr, allDifferent)
+}
+
+
+
+
+package main
+
+import (
+	"fmt"
+	"os"
+	"strconv"
+)
+
+func main() {
+	if len(os.Args) != 2 {
+		fmt.Println("Использование: ./task4 <N>")
+		return
+	}
+
+	N, err := strconv.Atoi(os.Args[1])
+	if err != nil || N < 10000 || N > 99999 {
+		fmt.Println("Ошибка: N должно быть положительным пятизначным числом.")
+		return
+	}
+
+	sum := 0
+	productEven := 1
+	hasEven := false
+	temp := N
+
+	for temp > 0 {
+		d := temp % 10
+		sum += d
+		if d%2 == 0 {
+			productEven *= d
+			hasEven = true
+		}
+		temp /= 10
+	}
+
+	if !hasEven {
+		productEven = 0
+	}
+
+	diff := sum - productEven
+	fmt.Printf("Разница между суммой всех цифр и произведением чётных цифр = %d\n", diff)
+}

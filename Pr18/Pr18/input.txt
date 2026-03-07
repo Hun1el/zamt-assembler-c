@@ -1,0 +1,20 @@
+Suuny;Ivan Ivanov;34,5;2;2536
+Wave;Daniil Sidorkin;31,5;3;6352
+Storm;Ivan Sidorkin;34,5;4;6217
+Titanic;Ivan Kirsanov;31,1;2;7742
+Olympic;Maxim Muravev;32,5;5;5141
+Borealis;Kristina Belyaeva;34,5;8;8333
+Gore;Maximus Sidorkin;22,5;3;5151
+Saturn;Ivan Baranishev;23,5;6;1500
+Turtle;Daria Shihanova;35,5;4;1852
+Strom;Masya Ryabkova;32,5;2;1500
+Big Wave;Emma Myers;31,5;4;8245
+Moon;Sophie Powers;29,5;4;1345
+North;Pip Fitz-Amobi;26,5;3;6252
+Bhreez;James Moore;33,5;23;6242
+Rust;Jack Daniels;33,5;3;2522
+Python;Cactus Jack;36,5;4;4214
+C;Thomas Anderson;31,5;4;8127
+Java;Emma Stone;35,5;1;1345
+Kotlin;Peter Parker;31,5;2;5352
+Assembly;Daniil Sudarkin;22,5;2;1536
