@@ -38,10 +38,8 @@
 
 zamt-assembler-c
 │
-├── Pr01/
-├── Pr02/
-├── Pr03/
-├── Pr30/
+├── Assembler/Pr01
+├── C/Pr11
 │
 └── README.md
 ```
